@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Kost": {
+      "title": "Kost",
+      "description": "Boarding house information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "price": { "type": "number" },
+        "type": { "type": "string", "enum": ["Putra", "Putri", "Campur"] },
+        "rating": { "type": "number" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "facilities": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" },
+        "contact": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "nearCampus": { "type": "boolean" },
+        "isExclusive": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "location", "price", "type", "ownerId"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User's favorite kost",
+      "type": "object",
+      "properties": {
+        "kostId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kostId"]
+    }
+  },
+  "firestore": {
+    "kosts": {
+      "schema": "Kost",
+      "description": "Global list of all kosts"
+    },
+    "users": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "users/{userId}/favorites": {
+      "schema": "Favorite",
+      "description": "User's specific favorites"
+    }
+  }
+}

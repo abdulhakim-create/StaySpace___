@@ -1,0 +1,10 @@
+{
+  "name": "STAYSPACE",
+  "description": "Premium boarding house (kost) search and management platform with a modern Frosted Glass aesthetic and Firebase integration.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
